@@ -156,6 +156,10 @@
   (interactive)
   (fingertip-open-object "「" "」"))
 
+(defun fingertip-open-chinese-guillemet ()
+  (interactive)
+  (fingertip-open-object "《" "》"))
+
 (defun fingertip-fix-unbalanced-parentheses ()
   (interactive)
   (let ((close (fingertip-missing-close)))
@@ -171,7 +175,9 @@
               ((eq ?\】 (matching-paren close))
                (insert "】"))
               ((eq ?\」 (matching-paren close))
-               (insert "」")))
+               (insert "」"))
+              ((eq ?\」 (matching-paren close))
+               (insert "》")))
       (up-list))))
 
 (defun fingertip-close-round ()
@@ -229,6 +235,14 @@
   (cond ((or (fingertip-in-string-p)
              (fingertip-in-comment-p))
          (insert "」"))
+        (t
+         (fingertip-fix-unbalanced-parentheses))))
+
+(defun fingertip-close-chinese-guillemet ()
+  (interactive)
+  (cond ((or (fingertip-in-string-p)
+             (fingertip-in-comment-p))
+         (insert "》"))
         (t
          (fingertip-fix-unbalanced-parentheses))))
 
